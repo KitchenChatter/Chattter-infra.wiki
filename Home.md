@@ -4,12 +4,12 @@ Welcome to the Chattter-infra wiki!
 ## Introduction
 Welcome to the core Infrastructure as Code (IaC) engineering journal for the **Chattter** platform! As an SRE, my goal for this layer was to completely eliminate manual environment management. 
 
-Instead of configuring local containers or web engines by hand, this repository maps out our entire hardware and software state declaratively. By managing architecture through pure text blueprints, any engineering peer can recreate our exact local testing matrix instantly.
+Instead of configuring local containers or web engines by hand, this repository maps out our entire hardware and software state declaratively. By managing architecture through pure text blueprints, any engineering peer can recreate my exact local testing matrix instantly.
 
 ---
 
 ## 🏗️ Architectural Topology
-This repository sits completely decoupled from our core application logic. It operates as the foundational base layer that hosts our application containers:
+This repository sits completely decoupled from my core application logic. It operates as the foundational base layer that hosts my application containers:
 
 ---
 ```text
