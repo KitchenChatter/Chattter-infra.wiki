@@ -75,6 +75,12 @@ Operating this infrastructure relies on four immutable engineering phases execut
 *   **`terraform destroy`**
     *   *SRE Action:* Decommissions the environment cleanly. Stops running containers, purges host memory images, and prevents resource leakages, cleanly ensuring an `ERR_CONNECTION_REFUSED` state post-completion.
 
+*   **`terraform validate`**
+    *   *SRE Action:* Scans the directory for structural syntax inconsistencies, unmapped parameters, or configuration errors before generating a plan.
+
+### Decoupling Configuration (Variables)
+To prevent environment drift and ensure configuration reuse, hardcoded properties were extracted into a dedicated `variables.tf` mapping sheet. This isolates system paths (`var.docker_socket_path`) and routing points (`var.web_server_external_port`) cleanly from core infrastructure logic.
+
 ---
 
 ## 🧠 SRE Post-Mortem & Critical Adjustments
