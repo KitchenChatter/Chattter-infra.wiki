@@ -12,7 +12,41 @@ Instead of configuring local containers or web engines by hand, this repository 
 This repository sits completely decoupled from our core application logic. It operates as the foundational base layer that hosts our application containers:
 
 ---
+```text
+           [ STATE & Blueprint Mappings ]
+          +------------------------------+
 
+          |      variables.tf Sheet      |
+          |  ==========================  |
+          |  * Port: var.external_port   |
+          |  * Host: var.socket_path     |
+          +------------------------------+
+                         |
+                         v Reads values into
+          +------------------------------+
+
+          |         main.tf Plan         |
+          |  ==========================  |
+          |   (Declarative HCL Logic)    |
+          +------------------------------+
+                         |
+       [ terraform plan / terraform apply ]
+                         |
+                         v Signals changes to
++----------------------------------------------------+
+
+|               macOS Sandbox Boundary               |
+|  ================================================  |
+|                                                    |
+|   /Users/mrOwens/.docker/run/docker.sock (Gateway) |
+|                         |                          |
+|                         v Direct Injection         |
+|                                                    |
+|            [ Live Nginx Infrastructure ]           |
+|            - Host Environment Port: 8080           |
+|            - Internal Server Port: 80              |
++----------------------------------------------------+
+```
 ## 💾 Core Infrastructure Blueprint (`main.tf`)
 Using **Vim**, I established a deterministic build script leveraging the local Docker provider to manage containerized network endpoints.
 
