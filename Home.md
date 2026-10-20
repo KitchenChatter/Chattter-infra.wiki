@@ -82,7 +82,38 @@ resource "docker_container" "web_server" {
   }
 }
 ```
+---
 
+## ☁️ Layer 6: Cloud Scaling (Amazon Web Services - AWS)
+To move from local environments to true production architecture, I configured the local terminal shell to securely authenticate into the AWS network infrastructure layer using the official AWS CLI package (`v2.15.49`).
+
+### The Production Cloud Blueprint (`main.tf`)
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-west-1"
+}
+
+resource "aws_instance" "chattter_cloud_server" {
+  ami           = "ami-0cbd40f694b804622" 
+  instance_type = "t2.micro"
+  tags = {
+    Name = "Chattter-Cloud-Prod-Server"
+  }
+}
+```
+
+### Essential Commands Used:
+* `aws configure`: Securely binds programmatic IAM encryption keys onto the host machine.
+* `aws ec2 describe-instances`: Queries the remote Amazon compute plane to audit live state instances.
 ---
 
 ## ⚙️ Environment Configuration Layer (`.gitignore`)
